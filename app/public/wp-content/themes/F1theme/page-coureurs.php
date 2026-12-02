@@ -17,7 +17,7 @@
 
     
     <section>
-        //drivers standing but with plugin
+        <!-- drivers standing but with plugin -->
     </section>
 
 <?php get_footer(); ?>
