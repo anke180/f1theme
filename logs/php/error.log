@@ -26,3 +26,15 @@ Stack trace:
 [02-Dec-2026 12:35:34 UTC] PHP Warning:  Trying to access array offset on value of type null in C:\Users\ankev\Local Sites\f1theme\app\public\wp-content\plugins\f1-plugin\index.php on line 17
 [02-Dec-2026 12:35:34 UTC] PHP Warning:  Attempt to read property "DriverStandings" on null in C:\Users\ankev\Local Sites\f1theme\app\public\wp-content\plugins\f1-plugin\index.php on line 17
 [02-Dec-2026 12:35:34 UTC] PHP Warning:  foreach() argument must be of type array|object, null given in C:\Users\ankev\Local Sites\f1theme\app\public\wp-content\plugins\f1-plugin\index.php on line 22
+[02-Dec-2026 13:01:02 UTC] PHP Warning:  Undefined property: stdClass::$position in C:\Users\ankev\Local Sites\f1theme\app\public\wp-content\plugins\f1-plugin\index.php on line 75
+[02-Dec-2026 13:01:02 UTC] PHP Warning:  Undefined property: stdClass::$position in C:\Users\ankev\Local Sites\f1theme\app\public\wp-content\plugins\f1-plugin\index.php on line 75
+[02-Dec-2026 13:01:02 UTC] PHP Warning:  Undefined property: stdClass::$position in C:\Users\ankev\Local Sites\f1theme\app\public\wp-content\plugins\f1-plugin\index.php on line 75
+[02-Dec-2026 13:01:02 UTC] PHP Warning:  Undefined property: stdClass::$position in C:\Users\ankev\Local Sites\f1theme\app\public\wp-content\plugins\f1-plugin\index.php on line 75
+[02-Dec-2026 13:01:02 UTC] PHP Warning:  Undefined property: stdClass::$position in C:\Users\ankev\Local Sites\f1theme\app\public\wp-content\plugins\f1-plugin\index.php on line 75
+[02-Dec-2026 13:01:02 UTC] PHP Warning:  Undefined property: stdClass::$position in C:\Users\ankev\Local Sites\f1theme\app\public\wp-content\plugins\f1-plugin\index.php on line 75
+[02-Dec-2026 13:01:02 UTC] PHP Warning:  Undefined property: stdClass::$position in C:\Users\ankev\Local Sites\f1theme\app\public\wp-content\plugins\f1-plugin\index.php on line 75
+[02-Dec-2026 13:01:03 UTC] PHP Warning:  Undefined property: stdClass::$position in C:\Users\ankev\Local Sites\f1theme\app\public\wp-content\plugins\f1-plugin\index.php on line 162
+[02-Dec-2026 13:01:03 UTC] PHP Warning:  Undefined property: stdClass::$position in C:\Users\ankev\Local Sites\f1theme\app\public\wp-content\plugins\f1-plugin\index.php on line 162
+[02-Dec-2026 13:04:26 UTC] PHP Warning:  Undefined property: stdClass::$position in C:\Users\ankev\Local Sites\f1theme\app\public\wp-content\plugins\f1-plugin\index.php on line 150
+[02-Dec-2026 13:06:33 UTC] PHP Warning:  Undefined property: stdClass::$position in C:\Users\ankev\Local Sites\f1theme\app\public\wp-content\plugins\f1-plugin\index.php on line 69
+[02-Dec-2026 13:06:33 UTC] PHP Warning:  Undefined property: stdClass::$position in C:\Users\ankev\Local Sites\f1theme\app\public\wp-content\plugins\f1-plugin\index.php on line 69
