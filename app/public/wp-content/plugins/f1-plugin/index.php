@@ -7,13 +7,16 @@
 // Add drivers standings to the coureurs page
 add_action('wp_body_open', 'drivers_standings_plugin');
 
-function drivers_standings_plugin()
-{
+function drivers_standings_plugin() {
 
-    if (is_page('coureurs')) {
+    if (is_page('coureurs') && get_option('f1_plugin_show_drivers', 1)) {
 
         // Get selected year for drivers
-        $year = isset($_GET['driver_year']) ? absint($_GET['driver_year']) : date('Y');
+        $default_year = get_option('f1_plugin_default_drivers_season', date('Y'));
+
+        $year = isset($_GET['driver_year'])
+            ? absint($_GET['driver_year'])
+            : absint($default_year);
 
         // Check year
         if ($year < 1950 || $year > date('Y')) {
@@ -95,13 +98,16 @@ function drivers_standings_plugin()
 // Add teams standings to the coureurs page
 add_action('wp_body_open', 'teams_standings_plugin');
 
-function teams_standings_plugin()
-{
+function teams_standings_plugin() {
 
-    if (is_page('coureurs')) {
+    if (is_page('coureurs') && get_option('f1_plugin_show_teams', 1)) {
 
         // Get selected year for teams
-        $year = isset($_GET['team_year']) ? absint($_GET['team_year']) : date('Y');
+        $default_year = get_option('f1_plugin_default_teams_season', date('Y'));
+
+        $year = isset($_GET['team_year'])
+            ? absint($_GET['team_year'])
+            : absint($default_year);
 
         // Check year
         if ($year < 1950 || $year > date('Y')) {
@@ -177,8 +183,7 @@ function teams_standings_plugin()
 // Add search functionality
 add_action('wp_footer', 'f1_search_function');
 
-function f1_search_function()
-{
+function f1_search_function() {
 ?>
 
     <script>
@@ -262,5 +267,174 @@ function f1_search_function()
         });
     </script>
 
+<?php
+}
+
+
+// Settings
+// 1. Add settings page to WordPress
+add_action('admin_menu', 'f1_plugin_register_settings_page');
+
+function f1_plugin_register_settings_page() {
+    add_options_page(
+        'F1 Plugin Settings',
+        'F1 Plugin',
+        'manage_options',
+        'f1-plugin-settings',
+        'f1_plugin_render_settings_page'
+    );
+}
+
+
+// 2. Register settings, the sections and the fields
+add_action('admin_init', 'f1_plugin_init_settings');
+
+function f1_plugin_init_settings() {
+    // Register settings
+    register_setting(
+        'f1_plugin_settings_group',
+        'f1_plugin_default_drivers_season'
+    );
+
+    register_setting(
+        'f1_plugin_settings_group',
+        'f1_plugin_default_teams_season'
+    );
+
+    register_setting(
+        'f1_plugin_settings_group',
+        'f1_plugin_show_drivers'
+    );
+
+    register_setting(
+        'f1_plugin_settings_group',
+        'f1_plugin_show_teams'
+    );
+
+
+    // Add settings section
+    add_settings_section(
+        'f1_plugin_main_section',
+        'Main Settings',
+        'f1_plugin_section_callback',
+        'f1-plugin-settings'
+    );
+
+
+    // Default Drivers Season field
+    add_settings_field(
+        'f1_plugin_default_drivers_season',
+        'Default Drivers Season',
+        'f1_plugin_default_drivers_season_callback',
+        'f1-plugin-settings',
+        'f1_plugin_main_section'
+    );
+
+
+    // Default Teams Season field
+    add_settings_field(
+        'f1_plugin_default_teams_season',
+        'Default Teams Season',
+        'f1_plugin_default_teams_season_callback',
+        'f1-plugin-settings',
+        'f1_plugin_main_section'
+    );
+
+
+    // Show Drivers Standings field
+    add_settings_field(
+        'f1_plugin_show_drivers',
+        'Show Drivers Standings',
+        'f1_plugin_show_drivers_callback',
+        'f1-plugin-settings',
+        'f1_plugin_main_section'
+    );
+
+
+    // Show Teams Standings field
+    add_settings_field(
+        'f1_plugin_show_teams',
+        'Show Teams Standings',
+        'f1_plugin_show_teams_callback',
+        'f1-plugin-settings',
+        'f1_plugin_main_section'
+    );
+}
+
+
+// 3. Section description
+function f1_plugin_section_callback() {
+    echo '<p>Choose the default season for drivers and teams and select which standings you want to display on the coureurs page.</p>';
+}
+
+
+// 4. Default Drivers Season input field
+function f1_plugin_default_drivers_season_callback() {
+    $value = get_option('f1_plugin_default_drivers_season', date('Y'));
+?>
+    <input type="number"
+        name="f1_plugin_default_drivers_season"
+        value="<?php echo esc_attr($value); ?>"
+        min="1950"
+        max="<?php echo date('Y'); ?>">
+<?php
+}
+
+
+// 5. Default Teams Season input field
+function f1_plugin_default_teams_season_callback() {
+    $value = get_option('f1_plugin_default_teams_season', date('Y'));
+?>
+    <input type="number"
+        name="f1_plugin_default_teams_season"
+        value="<?php echo esc_attr($value); ?>"
+        min="1950"
+        max="<?php echo date('Y'); ?>">
+<?php
+}
+
+
+// 6. Show Drivers Standings checkbox
+function f1_plugin_show_drivers_callback() {
+    $value = get_option('f1_plugin_show_drivers', 1);
+?>
+    <input type="checkbox"
+        name="f1_plugin_show_drivers"
+        value="1"
+        <?php checked(1, $value); ?>>
+<?php
+}
+
+
+// 7. Show Teams Standings checkbox
+function f1_plugin_show_teams_callback() {
+    $value = get_option('f1_plugin_show_teams', 1);
+?>
+    <input type="checkbox"
+        name="f1_plugin_show_teams"
+        value="1"
+        <?php checked(1, $value); ?>>
+<?php
+}
+
+
+// 8. Render settings page
+function f1_plugin_render_settings_page() {
+?>
+    <div class="wrap">
+        <h1>F1 Plugin Settings</h1>
+        <form method="post" action="options.php">
+            <?php
+            // Security fields
+            settings_fields('f1_plugin_settings_group');
+
+            // Display settings section and fields
+            do_settings_sections('f1-plugin-settings');
+
+            // Save button
+            submit_button();
+            ?>
+        </form>
+    </div>
 <?php
 }

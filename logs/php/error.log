@@ -38,3 +38,6 @@ Stack trace:
 [02-Dec-2026 13:04:26 UTC] PHP Warning:  Undefined property: stdClass::$position in C:\Users\ankev\Local Sites\f1theme\app\public\wp-content\plugins\f1-plugin\index.php on line 150
 [02-Dec-2026 13:06:33 UTC] PHP Warning:  Undefined property: stdClass::$position in C:\Users\ankev\Local Sites\f1theme\app\public\wp-content\plugins\f1-plugin\index.php on line 69
 [02-Dec-2026 13:06:33 UTC] PHP Warning:  Undefined property: stdClass::$position in C:\Users\ankev\Local Sites\f1theme\app\public\wp-content\plugins\f1-plugin\index.php on line 69
+[09-Dec-2026 12:41:46 UTC] PHP Parse error:  Unclosed '{' on line 16 in C:\Users\ankev\Local Sites\f1theme\app\public\wp-content\plugins\f1-plugin\index.php on line 486
+[09-Dec-2026 12:43:46 UTC] PHP Parse error:  Unclosed '{' on line 11 in C:\Users\ankev\Local Sites\f1theme\app\public\wp-content\plugins\f1-plugin\index.php on line 471
+[09-Dec-2026 12:44:33 UTC] PHP Parse error:  Unclosed '{' on line 11 in C:\Users\ankev\Local Sites\f1theme\app\public\wp-content\plugins\f1-plugin\index.php on line 472
